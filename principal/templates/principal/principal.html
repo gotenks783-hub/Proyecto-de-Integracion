@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- {% if user.is_authenticated %}
+
+      <h1>{{user.first_name}}</h1>
+{% endif %} -->
+
+<div class="container px-5 my-5">
+
+  <div style="display: grid; grid-template-columns: repeat(2, 1fr);gap: 25px;">
+    <div style="display: flex; flex-direction: column; justify-content: center; ">
+      <h1 id="tituloPagina"  class="texto-principal mt-1">Bienvenido</h1>
+      <p id="descripcionPagina" class="texto-secundario mt-3" style="text-align: justify;">Lorem ipsum dolor sit amet consectetur
+        adipisicing
+        elit. Fugiat dolor nisi quidem ipsum! Eius, perferendis quae. Unde
+        tempora
+        non consequuntur quia in, quasi, consectetur voluptatum dolorem, ipsa
+        suscipit deleniti amet! Lorem ipsum, dolor sit amet consectetur
+        adipisicing
+        elit. Magnam et exercitationem obcaecati architecto repellat illum odit!
+        Explicabo adipisci aperiam nam earum in saepe esse inventore voluptate
+        repellat, tempora repudiandae. Veritatis Lorem ipsum dolor sit amet
+        consectetur adipisicing elit. Inventore dicta alias at, quos doloremque
+        quae optio enim, ipsa odio dignissimos dolores, natus fuga id impedit
+        autem illum mollitia? Vel, eos.!
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore
+        voluptatum ducimus minus sapiente vitae asperiores fugit in deleniti a
+        similique alias quae, pariatur dicta, voluptatibus laboriosam accusamus
+        dignissimos corporis nostrum.</p>
+        <div>
+          <button id="btnAgendarCita" style="width: fit-content;" class="btn btn-principal">Agendar cita</button>
+
+        </div>
+    </div>
+
+    <div>
+      <div id="carouselExampleIndicators" class="carousel carousel slide"
+        data-bs-ride="carousel">
+        <div class="w-100 h-100 bg-dark"></div>
+        <div class="carousel-indicators">
+        </div>
+        <div class="carousel-inner">
+          {% load static %}
+        </div>
+        <button class="carousel-control-prev" type="button"
+          data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button"
+          data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="border border-light border-1 my-5 opacity-50">
+  <h2 id="nuestros-servicios" class="texto-principal mt-5 text-center">Nuestros
+    servicios</h2>
+  <div id="seccionServicios" class="servicios my-5">
+
+  </div>
+  <hr class="border border-light border-1 my-5 opacity-50">
+  <h2 id="visitanos" class="text-center mt-5 mb-3 texto-principal">Encuéntranos y
+    Visítanos</h2>
+  <div id="infoNegocio" class="visitanos my-5 gap-5">
+    <ul class="d-flex flex-column gap-3 justify-content-between my-5">
+      <li class="texto-secundario fs-6 text-break">
+        Dirección:
+      </li>
+      <li class="texto-secundario fs-6 text-break">
+        Horario de Atención:
+      </li>
+      <li class="texto-secundario fs-6 text-break">
+        Teléfono: 
+      </li>
+      <li class="texto-secundario fs-6 text-break">
+        Email:
+      </li>
+    </ul>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d73282.27701575994!2d-71.82580993168929!3d-36.139507722731494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2scl!4v1760925418941!5m2!1ses-419!2scl"
+      width="500" height="350" style="border:0;" allowfullscreen loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+  </div>
+</div>
+
+<!-- 
+    <h2 class="mt-5">¿Por Qué Elegirnos?</h2>
+    <h3>Tu Tranquilidad es Nuestra Prioridad</h3>
+    <ul class="col-10">
+        <p>Entendemos que tu mascota es parte de tu familia. Por eso, nuestro compromiso es tratarla con el mismo amor y respeto que tú lo harías, pero con la experiencia que nos respalda</p>
+        <li>
+            Equipo Apasionado: Veterinarios con años de experiencia y en constante formación.
+        </li>
+        <li>
+            Tecnología Avanzada: Equipos de diagnóstico y monitoreo de última generación para garantizar la mejor atención.
+        </li>
+        <li>
+            Enfoque en el Bienestar: Minimizamos el estrés de tu mascota con un trato cercano y un ambiente tranquilo.
+        </li>
+        <li>
+            Comunicación Clara: Te explicamos cada diagnóstico y procedimiento de manera simple y transparente.
+        </li>
+    </ul> -->
+
+<script src="{% static 'js/principal.js' %}" defer></script>
+{% endblock %}

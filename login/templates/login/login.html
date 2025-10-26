@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="formularios w-100 h-100 d-flex">
+    <!-- Formulario Login -->
+    {% if comprobar_form %}
+    <div id="formulario_login"
+        class="row rounded-3 p-5 w-50 m-auto tarjeta h-75 forms animacion">
+        {% else %}
+        <div id="formulario_login"
+            class="row rounded-3 p-5 w-50 m-auto tarjeta oculto h-75 forms">
+
+
+            
+            {% endif %}
+            <div class="m-auto">
+                <div class="d-flex justify-content-center align-items-center">
+                    <div>
+                        <h1 class="texto-principal text-center">Iniciar Sesión</h1>
+                        <button class="btn p-0 mt-0 mb-5 btn-secundario"
+                            id="btnCambiarFormLogin">¿No tienes cuenta? Toca
+                            aqui para crear una</button>
+                    </div>
+                </div>
+                <form method="post"">
+                    {% csrf_token %}
+                    <input type=" email" name="email" class="form-control "
+                        placeholder="Email" maxlength="50" required
+                        id="id_email_login">
+                    <small class="error"
+                        style="min-height: 20px; display: block; padding: 5px;">
+                        {% if comprobar_form %}
+                        {{form.email.errors}}
+                        {% endif %}
+                        
+                    </small>
+                    <div class="position-relative">
+                        <input type="password" name="password"
+                            class="form-control "
+                            placeholder="Contraseña" maxlength="50" required
+                            id="id_password">
+                        <button id="btnVerContraseña" type="button"
+                            class="position-absolute bottom-0 end-0 h-100 border-0"
+                            style="background: none;">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <small class="error"
+                        style="min-height: 20px; display: block; padding: 5px;">
+                        {{form.password.errors}}
+                        {{error}}
+                    </small>
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-principal" name="btnLogin">Iniciar Sesión</button>
+                        <a href="{% url 'password_reset' %}" type="button" class="btn-secundario border-0 p-0 fs-6">¿Olvidó la contraseña?</a>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Formulario Registro -->
+
+        {% if comprobar_form %}
+
+        <div id="formulario_registro"
+            class="row m-auto  rounded-3 p-5 w-75 m-auto tarjeta h-75 oculto forms">
+
+            {% else %}
+            <div id="formulario_registro"
+                class="row m-auto  rounded-3 p-5 w-75 m-auto tarjeta h-75 forms">
+
+                {% endif %}
+                <div
+                    class="col d-flex justify-content-center align-items-center">
+                    <div>
+                        <h1 class="texto-principal">Crear cuenta</h1>
+                        <button class="btn p-0 btn-secundario" id="btnCambiarFormRegistro">¿Ya
+                            tienes una cuenta? Toca aqui para iniciar
+                            sesión</button>
+                    </div>
+                </div>
+                <div class="col m-auto">
+                    <form method="post">
+
+                        {% csrf_token %}
+                        <input type="email" name="email" class="form-control "
+                            placeholder="Email" maxlength="50" required
+                            id="id_email_registro">
+                        <small
+                            style="min-height: 20px; display: block; padding: 5px;">
+                            {{form.email.errors}}
+                        </small>
+                        <input type="text" name="first_name"
+                            class="form-control " placeholder="Nombre"
+                            maxlength="50" required
+                            id="id_first_name">
+                        <small
+                            style="min-height: 20px; display: block; padding: 5px;">
+                            {{form.first_name.errors}}
+                        </small>
+
+                        <div class="position-relative">
+                            <input type="password" name="password1"
+                                class="form-control "
+                                placeholder="Contraseña" maxlength="50" required
+                                id="id_password1">
+                            <button id="btnVerContraseña1" type="button"
+                                class="position-absolute bottom-0 end-0 h-100 border-0"
+                                style="background: none;">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+
+                        <small
+                            style="min-height: 20px; display: block; padding: 5px;">
+                            {{form.password1.errors}}
+                        </small>
+
+                        <div class="position-relative">
+                            <input type="password" name="password2"
+                                class="form-control "
+                                placeholder="Repetir contraseña" maxlength="50"
+                                required
+                                id="id_password2">
+                            <button id="btnVerContraseña2" type="button"
+                                class="position-absolute bottom-0 end-0 h-100 border-0"
+                                style="background: none;">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+
+                        <small
+                            style="min-height: 20px; display: block; padding: 5px;">
+                            {{form.password2.errors}}
+                        </small>
+
+                        <button class="btn btn-principal"
+                            name="btnRegistrar">Crear cuenta</button>
+
+                    </form>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    {% load static %}
+    <script src="{% static 'js/login.js' %}" defer></script>
+    {% endblock %}

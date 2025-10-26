@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <link rel="stylesheet" href="../static/css/style.css"> -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="
+https://cdn.jsdelivr.net/npm/sweetalert2@11.26.3/themes/bootstrap-5.css
+" rel="stylesheet">
+    <script>
+      fetch("{% url 'obtener_tema' %}").then(response => response.json()).then(data => {
+        document.querySelector('body').setAttribute('data-tema', data[0])
+      })
+    </script>
+  </head>
+  <body>
+    <div class="contenido">
+      <header>
+
+        <div class="container">
+
+          <nav class="navbar navbar-expand-lg border-body"
+            data-bs-theme='dark'">
+            <div class="container-fluid">
+              <a class="navbar-brand fw-bold"
+                href="{% url 'principal' %}">Pagina principal</a>
+              <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                <ul class="navbar-nav  ms-auto">
+                  {% if user.is_superuser %}
+                  <li class="nav-item">
+                    <a class="nav-link active fw-bold"
+                      href="{% url 'panel_control' %}">Panel de control</a>
+                  </li>
+                  {% endif %}
+                  <li class="nav-item">
+                    <a class="nav-link active fw-bold"
+                      href="{% url 'principal' %}#visitanos">About</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active fw-bold"
+                      href="{% url 'principal' %}#nuestros-servicios">Servicios</a>
+                  </li>
+                  {% if not user.is_authenticated %}
+                  <li class="nav-item">
+                    <a class="nav-link active fw-bold"
+                      href="{% url 'login_registro' %}">Iniciar Sesión <i
+                        class="bi bi-box-arrow-in-left"></i></a>
+                  </li>
+                  {% else %}
+
+                  <li class="nav-item">
+                    <a class="nav-link active fw-bold"
+                      href="{% url 'cerrar_sesion' %}">Cerrar sesión <i
+                        class="bi bi-box-arrow-right"></i></a>
+                  </li>
+                  {% endif %}
+                </ul>
+
+              </div>
+            </div>
+          </nav>
+
+        </div>
+
+      </header>
+
+      <!-- <img src="/static/images/fondo_3.jpg" class="fondo-img" alt="Fondo"> -->
+      <main class="d-flex align-items-center flex-column">
+        {% block content %}
+
+        {% endblock %}
+      </main>
+      <!-- <footer>
+         <div>
+             <h2>Redes sociales</h2>
+             <ul>
+                 <li>Instagram</li>
+                 <li>Facebook</li>
+                 <li>X (Twitter)</li>
+                 <li>Correo</li>
+             </ul>
+         </div>
+         <p style="text-align: center;margin: 0;">
+             <small>Todos los derechos reservados ©</small>
+         </p> 
+        </footer> -->
+    </div>
+
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="
+https://cdn.jsdelivr.net/npm/sweetalert2@11.26.3/dist/sweetalert2.all.min.js
+"></script>
+  </body>
+</html>

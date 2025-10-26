@@ -1,0 +1,540 @@
+body[data-tema='azul'] {
+    --color-fondo-principal: #111827;
+    --color-fondo-secundario: #1F2937;
+    --color-texto-principal: #E5E7EB;
+    --color-texto-secundario: #6B7280;
+    --color-botones-enlaces: #D4AF37;
+
+    --color-boton-eliminar: #B91C1C;
+    --color-boton-eliminar-hover: #DC2626;
+    --color-texto-eliminar: #F9FAFB;
+
+    --color-boton-editar: #065F46;
+    --color-boton-editar-hover: #10B981;
+    --color-texto-editar: #F9FAFB;
+
+    --color-boton-cancelar: #374151;      
+    --color-boton-cancelar-hover: #4B5563; 
+    --color-texto-cancelar: #E5E7EB;
+
+    --color-boton-confirmar: #2563EB;        
+    --color-boton-confirmar-hover: #1D4ED8;  
+    --color-texto-confirmar: #F9FAFB;      
+       
+}
+
+body[data-tema='claro']{
+  --color-fondo-principal: #F3F4F6;         /* menos brillante que el blanco puro */
+  --color-fondo-secundario: #FFFFFF;
+  --color-texto-principal: #111827;
+  --color-texto-secundario: #4B5563;        /* mayor contraste para los textos secundarios */
+  --color-botones-enlaces: #2563EB;
+  --color-texto-botones: #FFFFFF;
+
+  --color-boton-eliminar: #DC2626;
+  --color-boton-eliminar-hover: #B91C1C;
+  --color-texto-eliminar: #FFFFFF;
+
+  --color-boton-editar: #10B981;
+  --color-boton-editar-hover: #059669;
+  --color-texto-editar: #FFFFFF;
+
+  --color-boton-cancelar: #E5E7EB;
+  --color-boton-cancelar-hover: #D1D5DB;
+  --color-texto-cancelar: #111827;
+
+  --color-boton-confirmar: #3B82F6;
+  --color-boton-confirmar-hover: #2563EB;
+  --color-texto-confirmar: #FFFFFF;
+}
+
+
+
+
+body[data-tema='morado'] {
+  --color-fondo-principal: #100F15;
+  --color-fondo-secundario: #1F1D2B;
+  --color-texto-principal: #EAE8FF;
+  --color-texto-secundario: #A39DBA;   /* mayor contraste en textos secundarios */
+  --color-botones-enlaces: #CBA0FF;
+  --color-texto-botones: #100F15;
+
+  --color-boton-eliminar: #A21CAF;
+  --color-boton-eliminar-hover: #BE185D;
+  --color-texto-eliminar: #F9FAFB;
+
+  --color-boton-editar: #5B21B6;
+  --color-boton-editar-hover: #7C3AED;
+  --color-texto-editar: #F9FAFB;
+
+  --color-boton-cancelar: #312E81;
+  --color-boton-cancelar-hover: #4338CA;
+  --color-texto-cancelar: #EAE8FF;
+
+  --color-boton-confirmar: #8B5CF6;           /* mejora contraste sobre fondo oscuro */
+  --color-boton-confirmar-hover: #7C3AED;
+  --color-texto-confirmar: #F9FAFB;
+}
+
+
+
+
+body{
+
+    margin: 0px;
+    padding: 0px !important;
+    font-family: sans-serif;
+    background-color: var(--color-fondo-principal);
+
+}
+
+
+.btn-cancelar{
+
+    background-color: var(--color-boton-cancelar) !important;
+    color: var(--color-texto-cancelar) !important;
+}
+
+.btn-eliminar{
+
+    background-color: var(--color-boton-eliminar) !important;
+    color: var(--color-texto-eliminar) !important;
+}
+
+
+.btn-editar{
+
+    background-color: var(--color-boton-editar) !important;
+    color: var(--color-texto-editar) !important;
+}
+
+
+
+.input-color{
+
+    background-color: var(--color-fondo-secundario);
+    color: var(--color-texto-principal);
+    border-color: var(--color-texto-secundario);
+
+}
+
+.input-color:focus{
+
+    background-color: var(--color-fondo-secundario) !important;
+    color: var(--color-texto-principal);
+    border-color: var(--color-texto-secundario);
+
+}
+
+.form-control:disabled{
+    background-color: var(--color-fondo-secundario);
+    opacity: 0.2 !important;
+}
+
+.texto-principal{
+
+    font-weight: 700;
+    color: var(--color-texto-principal);
+
+}
+
+.texto-secundario{
+
+    font-weight: 500;
+    color: var(--color-texto-secundario);
+
+}
+
+.btn-principal{
+
+    background-color: var(--color-boton-confirmar);
+    color: var(--color-texto-confirmar);
+
+}
+
+.btn-principal:hover, .btn-principal:active, .btn-principal:focus-visible{
+
+    background-color: var(--color-boton-confirmar-hover) !important;
+    color: var(--color-texto-confirmar) !important;
+
+}
+
+.btn-principal:disabled{
+    
+    pointer-events: none;
+    opacity: 0.7;
+    background-color: var(--color-boton-confirmar);
+    color: var(--color-texto-confirmar);
+    border: none;
+
+}
+
+
+.btn-secundario{
+
+    background: none;
+    border: none;
+    color: var(--color-texto-secundario);
+}
+
+.btn-secundario:hover{
+
+    color: var(--color-texto-principal);
+
+}
+
+.tarjeta{
+
+    background-color: var(--color-fondo-secundario);
+
+}
+
+html{
+
+scrollbar-width: thin;
+scrollbar-gutter: stable both-edges;
+    
+}
+/* 
+header{
+
+    background-color: rgba(0, 0, 0, 0.5);
+    color: black;
+} */
+
+
+
+nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    p, a, button{
+
+    font-weight: 500;
+    color: var(--color-texto-principal) !important;
+}
+}
+
+a{
+
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    padding: 15px 10px;
+    /* transition: all 500ms; */
+}
+
+/* nav > a:hover{
+
+    scale: 1.1;
+    transition: cubic-bezier(0.23, 1, 0.320, 1);
+} */
+
+.contenido{
+
+    display: grid;
+    min-height: 100dvh;
+    grid-template-rows: auto 1fr auto;
+
+}
+
+/* footer{
+ 
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+
+}
+
+footer > div{
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 150px);
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        justify-items: center;
+}
+
+footer  ul{
+
+    padding: 0px;
+
+} */
+
+/* main{
+    background-color: green;
+} */
+
+
+.fondo-img{
+    position: fixed;
+    height: 100vh;
+    width: 100vw;
+    z-index: -100;
+    object-fit: fill;
+}
+
+ul{
+    list-style-type: none;
+}
+
+.registrarse{
+    gap: 10px;
+    width: 30%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+}
+
+.registrarse > p >input{
+
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    width: 100%;
+
+}
+
+.registrarse p{
+
+    margin: 0px;
+
+}
+
+.registrarse > button{
+
+    width: 50%;
+    margin: auto;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.errorlist{
+    color: rgb(255, 0, 0);
+    margin: 0px;
+    padding: 0px;
+}
+
+
+.img_principal{
+
+    width: 800px;
+    margin: 10px auto;
+}  
+
+.principal{
+
+
+    h1{
+
+        font-size: 3rem;
+
+    }
+
+    h2{
+
+        font-size: 2.5rem;
+
+    }
+
+
+}
+
+.transparente{
+
+    background-color: rgba(0, 0, 0, 0.35);
+
+}
+
+
+.error{
+
+    color: red;
+
+}
+
+.oculto{
+
+    visibility: hidden;
+    opacity: 0;
+
+}
+
+.forms{
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    transition: all 500ms ease-in-out ;
+
+
+}
+
+
+.animacion{
+
+animation: myAnim 600ms cubic-bezier(0.5, 1, 0.89, 1) 0s 1 normal forwards;
+
+}
+@keyframes myAnim {
+	0% {
+		opacity: 0;
+		transform: translateX(250px);
+	}
+
+	100% {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+
+.carousel{
+
+  
+
+    img{
+        height: 500px;
+        object-fit: cover;
+       
+    }
+
+
+
+}
+
+.item-servicio{
+   
+    margin: auto; 
+    width: 300px;
+    height: 300px;
+    background-color: rgba(0, 0, 0, 0.181);
+    transition: all 500ms;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    border-radius: 10px;
+
+    img{
+
+        height: 200px;
+        width: 200px;
+    }
+
+    p{
+
+        font-size: 15px;
+   
+    }
+
+}
+
+.item-servicio:hover{
+    scale: 1.1;
+}
+
+
+.servicios{
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: auto;
+}
+
+
+.visitanos{
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+}
+
+/* cansado jefe */
+
+.drop-activo{
+
+    background-color:  var(--color-fondo-secundario);
+    
+}
+
+.drop-activo i{
+animation: drop 2s ease 0s infinite normal forwards !important;
+}
+
+
+@keyframes drop {
+
+	0%,
+	100% {
+		transform: rotate(0deg);
+		transform-origin: 50% 100%;
+	}
+
+	10% {
+		transform: rotate(2deg);
+	}
+
+	20%,
+	40%,
+	60% {
+		transform: rotate(-4deg);
+	}
+
+	30%,
+	50%,
+	70% {
+		transform: rotate(4deg);
+	}
+
+	80% {
+		transform: rotate(-2deg);
+	}
+
+	90% {
+		transform: rotate(2deg);
+	}
+}
+
+
+
+
+
+
+
+
+/* Estilo para la seccion de personalizacion */
+
+.item-imagen{
+
+    border-radius: 5px;
+    position: relative;
+
+    img{
+    
+       width: 100%;
+    }
+}
+
+
+
+
+/* Tabla de seccion servicios */
+
+
+td, tr, th, table{
+
+    background: none !important;
+    color: var(--color-texto-principal) !important;
+}
+

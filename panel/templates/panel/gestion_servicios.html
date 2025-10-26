@@ -1,0 +1,113 @@
+<h2 class="texto-principal">Gestion de servicios</h2>
+<p class="texto-secundario">En este apartado puedes agregar, modificar y
+  eliminar tus servicios</p>
+
+<button type="button" class="btn btn-principal" data-bs-toggle="modal"
+  data-bs-target="#modalAgregarServicio" >Agregar servicio</button>
+
+<h2 class="texto-principal mt-5">Tabla de servicios</h2>
+<p class="texto-secundario">En la siguiente tabla puede ver todos los detalles
+  de los servicios ingresados</p>
+<table class="table my-2 table-sm">
+  <thead>
+    <tr>
+
+      <th scope="col">Nombre</th>
+      <th scope="col">Descripcion</th>
+      <th scope="col">Valor</th>
+      <th scope="col">Accion</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+    </tr>
+  </tbody>
+</table>
+
+
+<!-- MODAL PARA AGREGAR SERVICIOS -->
+
+<div class="modal fade" id="modalAgregarServicio"
+  aria-labelledby="modalAgregarServicio" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content tarjeta">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 texto-principal" id="exampleModalLabel">Agregar servicio</h1>
+        <button type="button" class="btn-close texto-principal" style="filter:invert(1)" data-bs-dismiss="modal"
+          aria-label="Close">
+      </button>
+      </div>
+      <div class="modal-body">
+        <form method="post" id="formServicio">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="recipient-name"
+              class="col-form-label texto-secundario">Nombre</label>
+            <input type="text" class="form-control input-color" name="nombre" id="id_nombre">
+          </div>
+          <div class="mb-3">
+            <label for="message-text" class="col-form-label texto-secundario">Descripcion</label>
+            <textarea maxlength="200" class="form-control input-color" name="descripcion" id="id_descripcion"></textarea>
+          </div>
+           <div class="mb-3">
+            <label for="recipient-name"
+              class="col-form-label texto-secundario">Valor</label>
+            <input type="number" name="valor" class="form-control input-color" id="id_valor">
+          </div>
+          <small id="mensajeAgregarServicio" style="min-height: 10px; color: red;"></small>
+
+         <div class="modal-footer">
+        <button type="button" class="btn btn-cancelar"
+          data-bs-dismiss="modal">Cerrar</button>
+        <button type="submit" id="btnAgregarServicio"  class="btn btn-principal">Agregar</button>
+
+      </div>
+        </form>
+      </div>
+  
+    </div>
+  </div>
+</div>
+
+<!-- Modal para editar -->
+<div class="modal fade" id="modalEditServicio" 
+  aria-labelledby="modalEditServicio" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content tarjeta">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 texto-principal" id="tituloModalEdit">Editando...</h1>
+        <button type="button" class="btn-close texto-principal" style="filter:invert(1)" data-bs-dismiss="modal"
+          aria-label="Close">
+      </button>
+      </div>
+      <div class="modal-body">
+        <form  id="formModalEdit">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="recipient-name"
+              class="col-form-label texto-secundario">Nombre</label>
+            <input type="text" class="form-control input-color" name="nombre" id="id_nombre_edit">
+          </div>
+          <div class="mb-3">
+            <label for="message-text" class="col-form-label texto-secundario">Descripcion</label>
+            <textarea maxlength="200" class="form-control input-color" name="descripcion" id="id_descripcion_edit"></textarea>
+          </div>
+           <div class="mb-3">
+            <label for="recipient-name"
+              class="col-form-label texto-secundario">Valor</label>
+            <input type="number" name="valor" class="form-control input-color" id="id_valor_edit">
+          </div>
+          <small id="mensajeEditServicio" style="min-height: 10px; color: red;"></small>
+
+         <div class="modal-footer">
+        <button type="button" class="btn btn-cancelar"
+          data-bs-dismiss="modal">Cerrar</button>
+        <button type="submit" id="btnEditServicio"  class="btn btn-principal">Guardar</button>
+
+      </div>
+        </form>
+      </div>
+  
+    </div>
+  </div>
+</div>

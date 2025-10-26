@@ -1,0 +1,169 @@
+
+<h2 class="texto-principal">Personalizacion</h2>
+<p class="texto-secundario">En esta sección puede modificar diferentes partes de
+    la web</p>
+
+<h3 class="texto-principal mt-2">Imagenes carrusel</h3>
+<small class="texto-secundario">Todas las imagenes actuales que son visibles en
+    el carrusel</small>
+<div id="seccionImagenes" class="w-100 my-3"
+    style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;">
+
+    <!-- <div class="item-imagen">
+        <img class="rounded-3" src="https://elcomercio.pe/resizer/v2/6Y2EDIISGFGVFANEVDCR5LCG34.jpg?auth=f58b5c647a09717054d85bb8b9a6bc624bfcb14fe9c60b5246730ea6a513e2b0&width=1198&height=690&quality=75&smart=true" alt="">
+        <button id="btnEliminarImagen9999" class="btn btn-eliminar btn-sm position-absolute end-0 m-1"><i class="bi bi-trash"></i></button>
+    </div> -->
+
+</div>
+{% csrf_token %}
+<h3 class="texto-principal mt-2">Agregar imagen</h3>
+<small class="texto-secundario">Arrastre la imagen que desea agregar al
+    carrusel. Maximo 5 imagenes</small>
+<div style="display: grid; grid-template-columns: repeat(2, 1fr);" class="mt-1">
+    <form id="form-drop" enctype="multipart/form-data"
+        method="post">
+        {% csrf_token %}
+        <div id="drop-carrusel" class="d-flex"
+            style="max-height: 150px; border-radius: 24px; padding: 8px; aspect-ratio: 4/4;">
+            <input type="file" multiple hidden name="imagen">
+            <div
+                style="border: 2px solid var(--color-texto-principal);width: 100%; height: 100%; margin: auto; display: flex; justify-content: center; align-items: center; border-radius: 16px;">
+                <i class="texto-principal bi bi-image fs-1"></i>
+            </div>
+        </div>
+    </form>
+</div>
+
+<h3 class="texto-principal mt-5">Tema de la web</h3>
+<p class="texto-secundario">
+    Selecciona el tema para la pagina web, cambiaran los colores de los titulos,
+    subtitulos, botones y tarjetas, además del fondo
+</p>
+<div id="seccionTemas"
+    style="display: grid; grid-template-columns: repeat(3, 1fr); width: 40%;; aspect-ratio: 4/1;gap: 10px;">
+
+    <div
+        class="position-relative rounded-3 h-100 w-100 d-flex justify-content-center align-items-center"
+        style="background-color: #111827; border: none; color: #E5E7EB; ">
+
+        <small>Azul oscuro</small>
+        <button style="background: none; border: none; color: #E5E7EB;"
+            class="position-absolute top-0 end-0 bi bi-circle" id="btnTemaAzul">
+        </button>
+
+    </div>
+
+    <div
+        class="position-relative rounded-3 h-100 w-100 d-flex justify-content-center align-items-center"
+        style="background-color: #100F15; border: none; color: #EAE8FF; ">
+
+        <small>Morado</small>
+        <button style="background: none; border: none; color: #EAE8FF;;"
+            class="position-absolute top-0 end-0 bi bi-circle"
+            id="btnTemaMorado">
+        </button>
+
+    </div>
+
+    <div
+        class="position-relative rounded-3 h-100 w-100 d-flex justify-content-center align-items-center"
+        style="background-color: #F3F4F6; border: none; color: #111827; ">
+
+        <small>Claro</small>
+        <button style="background: none; border: none; color: #111827;"
+            class="position-absolute top-0 end-0 bi bi-circle"
+            id="btnTemaClaro">
+        </button>
+
+    </div>
+
+</div>
+<h3 class="texto-principal mt-5">Datos del negocio</h3>
+<p class="texto-secundario">
+    En este apartado puede ingresar los datos del negocio que se muestran en la
+    pagina principal
+</p>
+<div id="seccionDatosNegocio" class="w-100"
+    style="display: grid; grid-template-columns: repeat(2, 1fr); align-items: center">
+
+    <div>
+
+        <form id="formDatosNegocio" class="d-flex flex-column gap-2 ">
+
+            {% csrf_token %}
+
+            <div>
+                <label class="texto-secundario"
+                    for="id_nombre_negocio">Nombre:
+                    <small style="color: var(--color-boton-eliminar)"
+                        id="error_nombre"></small>
+
+                </label>
+                <input disabled class="form-control input-color"
+                    id="id_nombre_negocio" name="nombre" type="text">
+            </div>
+
+            <div>
+                <label class="texto-secundario"
+                    for="id_descripcion_negocio">Descripción:
+                    <small style="color: var(--color-boton-eliminar)"
+                        id="error_descripcion"></small>
+
+                </label>
+                <input disabled class="form-control input-color"
+                    id="id_descripcion_negocio" name="descripcion" type="text">
+            </div>
+
+            <div>
+                <label class="texto-secundario"
+                    for="id_direccion_negocio">Dirección:
+                    <small style="color: var(--color-boton-eliminar)"
+                        id="error_direccion"></small>
+
+                </label>
+                <input disabled class="form-control input-color"
+                    id="id_direccion_negocio" name="direccion" type="text">
+            </div>
+            <div>
+                <label class="texto-secundario"
+                    for="id_horario_atencion">Horario de atencion:
+                    <small style="color: var(--color-boton-eliminar)"
+                        id="error_horario"></small>
+
+                </label>
+                <input disabled class="form-control input-color"
+                    id="id_horario_atencion" name="horario_atencion"
+                    type="text">
+            </div>
+            <div>
+                <label class="texto-secundario"
+                    for="id_telefono_negocio">Telefono:
+                    <small style="color: var(--color-boton-eliminar)"
+                        id="error_telefono"></small>
+
+                </label>
+                <input disabled class="form-control input-color"
+                    id="id_telefono_negocio" name="telefono" type>
+
+            </div>
+            <div>
+                <label class="texto-secundario" for="id_email_negocio">Email:
+                    <small style="color: var(--color-boton-eliminar)"
+                        id="error_email"></small>
+
+                </label>
+                <input disabled class="form-control input-color"
+                    id="id_email_negocio" name="email" type="email">
+            </div>
+
+        </div>
+    </form>
+
+    <div class="m-auto d-flex flex-column">
+        <button id="btnDatosNegocio"
+            class="btn-secundario bi bi-lock texto-principal"
+            style="font-size: 6rem;"></button>
+        <button disabled class="btn btn-principal"
+            id="btnGuardarDatosNegocio">Guardar datos</button>
+    </div>
+</div>

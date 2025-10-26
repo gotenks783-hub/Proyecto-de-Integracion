@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="my-3 texto-principal">Panel de control</h1>
+<section class="w-100 h-100 d-flex m-auto justify-content-center mb-5 gap-3">
+    <div class="col-2 tarjeta rounded-3">
+        <ul class="d-flex flex-column gap-3 h-100 r pt-5">
+            <li>
+                <button id="btnPersonalizacion" class="btn btn-secundario">Personalizacion</button>
+            </li>
+            <li>
+                <button id="btnGestionInventario" class="btn btn-secundario">Gestion de inventario</button>
+    
+            </li>
+               <li>
+                <button id="btnGestionServicio" class="btn btn-secundario">Gestion de servicios</button>
+    
+            </li>
+            
+            <li>
+                <button id="btn" class="btn btn-secundario">Gestion de citas</button>
+                
+            </li>
+            
+            <li>
+                <button id="btn" class="btn btn-secundario">Ver Dashboard</button>
+            </li>
+        </ul>
+    
+    </div>
+    
+    <div id="contenidoPanel" class="col-8 tarjeta p-5 rounded-3">
+
+            
+
+    </div>
+
+</section>
+
+
+
+<!-- <form action="">
+     {% csrf_token %}
+    {{form}}
+    <button class="btn btn-primary">Agregar</button>
+</form> -->
+{% load static %}
+<script src="{% static 'js/panel.js' %}" defer></script>
+{% endblock %}
